@@ -136,8 +136,17 @@
       <section class="carte" style="margin-bottom:22px">
         <h2 style="font-size:1.35rem">Produits en vente</h2>
         <p class="note" style="margin:6px 0 14px">Change un prix ou masque un produit, puis clique sur « Enregistrer ». Les acheteurs gardent toujours l'accès à ce qu'ils ont payé, même si tu masques le produit.</p>
+        <div class="deux" style="margin-bottom:14px">
+          <label for="o-nom">Nom de l'offre spéciale <span class="aide">Affiché sur le site. Ex. « Offre spéciale examens ».</span>
+            <input id="o-nom" maxlength="60">
+          </label>
+          <label for="o-fin">Dernier jour de l'offre <span class="aide">Vide = aucune offre. Le lendemain, les prix normaux reviennent tout seuls.</span>
+            <input id="o-fin" type="date">
+          </label>
+        </div>
+        <p class="note" style="margin:0 0 14px">« Prix offre » : le prix pendant l'offre. Laisse la case vide pour les produits qui restent au prix normal.</p>
         <div class="tableau"><table class="table-produits">
-          <thead><tr><th>Produit</th><th>Type</th><th>Prix (F)</th><th>En vente</th><th></th></tr></thead>
+          <thead><tr><th>Produit</th><th>Type</th><th>Prix (F)</th><th>Prix offre (F)</th><th>En vente</th><th></th></tr></thead>
           <tbody id="produits-corps"></tbody>
         </table></div>
         <p class="etat" id="produits-etat" role="status" style="margin-top:12px"></p>

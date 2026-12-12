@@ -80,6 +80,19 @@ const RL1 = (() => {
 
   const prix = (n) => new Intl.NumberFormat("fr-FR").format(n) + " F";
 
+  /* Offre spéciale : catalogue.offre = { nom, fin: "AAAA-MM-JJ" } et, sur les
+     produits concernés, prix_offre. L'offre vaut jusqu'à la fin du jour « fin »
+     (heure de Lomé = UTC), puis les prix normaux reviennent tout seuls. */
+  const finOffre = (cat) => Date.parse(String(cat?.offre?.fin || "") + "T23:59:59Z");
+  const offreActive = (cat) => (finOffre(cat) >= Date.now() ? cat.offre : null);
+  const enOffre = (p, cat) => !!offreActive(cat) && Number(p?.prix_offre) > 0 && Number(p.prix_offre) < Number(p.prix);
+  const prixDe = (p, cat) => (enOffre(p, cat) ? Number(p.prix_offre) : Number(p?.prix) || 0);
+  const joursOffre = (cat) => (offreActive(cat) ? Math.max(1, Math.ceil((finOffre(cat) - Date.now()) / 86400000)) : 0);
+  const dateOffre = (cat) => {
+    const t = finOffre(cat);
+    return Number.isFinite(t) ? new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(t) : "";
+  };
+
   const stockage = {
     lire(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     ecrire(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* privé */ } },
@@ -113,5 +126,5 @@ const RL1 = (() => {
 
   return { formaterNumero, appliquerConfig, b64, unb64, deriver, importer, chiffrerJSON, dechiffrerJSON,
     nouveauCode, normaliser, idDuCode, chargerJSON, config, prix, stockage,
-    echapper, ITER_CODE };
+    echapper, ITER_CODE, offreActive, enOffre, prixDe, joursOffre, dateOffre };
 })();

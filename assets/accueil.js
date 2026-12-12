@@ -13,6 +13,16 @@
     return;
   }
   RL1.appliquerConfig(config);
+
+  /* Offre spéciale (catalogue.offre) : prix réduits jusqu'à une date, puis retour
+     automatique aux prix normaux. */
+  const offre = RL1.offreActive(catalogue);
+  const P = (p) => RL1.prixDe(p, catalogue);
+  const prixHTML = (p) => RL1.enOffre(p, catalogue)
+    ? `<s class="prix-barre">${RL1.prix(p.prix)}</s> ${RL1.prix(P(p))}` : RL1.prix(p.prix);
+  const finTexte = offre ? RL1.dateOffre(catalogue) : "";
+  const jours = RL1.joursOffre(catalogue);
+  const resteTexte = offre && jours <= 10 ? ` · plus que ${jours} jour${jours > 1 ? "s" : ""}` : "";
   const modules = Object.fromEntries(catalogue.modules.map((m) => [m.id, m]));
   const produits = Object.fromEntries(catalogue.produits.map((p) => [p.id, p]));
   const pagesDe = (p) => p.modules.reduce((n, id) => n + (modules[id]?.pages || 0), 0);
@@ -25,12 +35,23 @@
   const pack = visible("pack-info");
   const unitaires = enVente.filter((p) => p.type !== "document" && p.modules.length <= 3);
   const documents = enVente.filter((p) => p.type === "document" && modules[p.id]);
-  const prixMin = unitaires.length ? Math.min(...unitaires.map((p) => p.prix)) : 0;
+  const prixMin = unitaires.length ? Math.min(...unitaires.map(P)) : 0;
+  if (offre && !config.annonce) {
+    const bandeau = $("#annonce");
+    bandeau.querySelector("p").textContent = complet && RL1.enOffre(complet, catalogue)
+      ? `${offre.nom || "Offre spéciale"} : le guide complet à ${RL1.prix(P(complet))} au lieu de ${RL1.prix(complet.prix)}, jusqu'au ${finTexte}${resteTexte}.`
+      : `${offre.nom || "Offre spéciale"} jusqu'au ${finTexte}${resteTexte}.`;
+    bandeau.hidden = false;
+  }
+  const groupe = $("#faq-groupe");
+  if (groupe && complet && RL1.enOffre(complet, catalogue)) {
+    groupe.textContent = `Pendant l'offre spéciale, le guide complet est déjà à ${RL1.prix(P(complet))} pour chacun, sans avoir besoin d'un groupe. Après le ${finTexte}, à partir de 5 étudiants qui l'achètent ensemble, c'est 3 500 F chacun au lieu de 5 000 F. Chaque étudiant reçoit son propre code.`;
+  }
   $("#liste-offres").innerHTML = (complet ? `
     <article class="offre vedette">
-      <p class="etiquette">Le plus choisi</p>
+      <p class="etiquette">${RL1.enOffre(complet, catalogue) ? `${E(offre.nom || "Offre spéciale")} · jusqu'au ${E(finTexte)}` : "Le plus choisi"}</p>
       <h3>${E(complet.titre)}</h3>
-      <p class="prix">${RL1.prix(complet.prix)}</p>
+      <p class="prix">${prixHTML(complet)}</p>
       <ul>
         <li>Les 12 matières de la L1, 1 289 pages</li>
         <li>31 examens corrigés pas à pas</li>
@@ -40,9 +61,9 @@
       <button class="bouton" type="button" data-choisir="complet">Choisir le guide complet</button>
     </article>` : "") + (pack ? `
     <article class="offre">
-      <p class="etiquette">Pack</p>
+      <p class="etiquette">${RL1.enOffre(pack, catalogue) ? `Pack · ${E(offre.nom || "Offre spéciale")}` : "Pack"}</p>
       <h3>${E(pack.titre)}</h3>
-      <p class="prix">${RL1.prix(pack.prix)}</p>
+      <p class="prix">${prixHTML(pack)}</p>
       <ul>
         <li>Algorithmique, Langage C, Python, Bases de données</li>
         <li>${pagesDe(pack)} pages avec exercices et sujets</li>
@@ -72,7 +93,7 @@
         <span class="num">MODULE ${String(m.num).padStart(2, "0")} · ${m.pages} PAGES</span>
         <h3>${E(m.titre)}</h3>
         <p>${E(m.accroche)}</p>
-        <div class="pied"><b>${RL1.prix(p.prix)}</b>
+        <div class="pied"><b>${prixHTML(p)}</b>
           <button class="lien-btn" type="button" data-choisir="${E(p.id)}">Choisir</button></div>
       </div>
     </article>`;
@@ -85,7 +106,7 @@
         <span class="num">MODULE ${String(m.num).padStart(2, "0")} · ${m.pages} PAGES · TOUTES MATIÈRES</span>
         <h3>${E(m.titre)}</h3>
         <p>Les 31 examens du guide, corrigés pas à pas, avec chaque programme exécuté. Le meilleur entraînement juste avant tes partiels.</p>
-        <div class="pied"><b>${RL1.prix(carteCorriges.prix)}</b>
+        <div class="pied"><b>${prixHTML(carteCorriges)}</b>
           <button class="bouton" type="button" data-choisir="${E(carteCorriges.id)}">Choisir les corrigés</button></div>
       </div>`;
     $("#bandeau-corriges").hidden = false;
@@ -101,7 +122,7 @@
           <span class="num">DOCUMENT · ${m.pages} PAGES</span>
           <h3>${E(p.titre)}</h3>
           <p>${E(m.accroche || p.description || "")}</p>
-          <div class="pied"><b>${p.prix ? RL1.prix(p.prix) : "Gratuit"}</b>
+          <div class="pied"><b>${p.prix ? prixHTML(p) : "Gratuit"}</b>
             <button class="lien-btn" type="button" data-choisir="${E(p.id)}">Choisir</button></div>
         </div>
       </article>`;
@@ -119,16 +140,16 @@
 
   function majPanier() {
     RL1.stockage.ecrire(CLE_PANIER, JSON.stringify(panier));
-    const total = panier.reduce((s, id) => s + (Number(produits[id].prix) || 0), 0);
+    const total = panier.reduce((s, id) => s + P(produits[id]), 0);
     $("#panier-liste").innerHTML = panier.length
-      ? panier.map((id) => `<div class="article"><span>${E(produits[id].titre)}</span><b>${RL1.prix(produits[id].prix)}</b><button type="button" data-retirer="${E(id)}" aria-label="Retirer ${E(produits[id].titre)} du panier">✕</button></div>`).join("")
+      ? panier.map((id) => `<div class="article"><span>${E(produits[id].titre)}</span><b>${RL1.prix(P(produits[id]))}</b><button type="button" data-retirer="${E(id)}" aria-label="Retirer ${E(produits[id].titre)} du panier">✕</button></div>`).join("")
       : `<p class="note">Ton panier est vide : clique sur « Ajouter au panier » sous un guide, une matière ou un document.</p>`;
     $("#c-total").textContent = panier.length ? RL1.prix(total) : "—";
     $("#nb-panier").textContent = panier.length;
     $("#pastille-panier").hidden = !panier.length;
     const restants = enVente.filter((p) => !panier.includes(p.id));
     select.innerHTML = `<option value="">${restants.length ? "Choisir dans la liste…" : "Tout est déjà dans ton panier"}</option>` +
-      restants.map((p) => `<option value="${E(p.id)}">${E(p.titre)} — ${RL1.prix(p.prix)}</option>`).join("");
+      restants.map((p) => `<option value="${E(p.id)}">${E(p.titre)} — ${RL1.prix(P(p))}</option>`).join("");
     document.querySelectorAll("[data-choisir]").forEach((b) => {
       const dedans = panier.includes(b.dataset.choisir);
       b.textContent = dedans ? "✓ Dans le panier" : (b.classList.contains("lien-btn") ? "Ajouter" : "Ajouter au panier");
@@ -176,15 +197,18 @@
     err.hidden = true;
     const op = f.op.value;
     const amb = f.amb.value.trim().toUpperCase();
-    const total = panier.reduce((s, id) => s + (Number(produits[id].prix) || 0), 0);
+    const total = panier.reduce((s, id) => s + P(produits[id]), 0);
     const lignes = [
       "Bonjour, voici ma commande sur Réussir la L1 :",
-      ...panier.map((id) => `• ${produits[id].titre} : ${RL1.prix(produits[id].prix)}`),
+      ...panier.map((id) => `• ${produits[id].titre} : ${RL1.prix(P(produits[id]))}`),
       `• Total : ${RL1.prix(total)}`,
+    ];
+    if (panier.some((id) => RL1.enOffre(produits[id], catalogue))) lignes.push(`• Offre : ${offre.nom || "Offre spéciale"}`);
+    lignes.push(
       `• Payé par : ${op}`,
       `• Nom : ${nom}`,
       `• WhatsApp : ${tel}`,
-    ];
+    );
     if (ref) lignes.push(`• Numéro qui a payé : ${ref}`);
     if (amb) lignes.push(`• Code ambassadeur : ${amb}`);
     const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(lignes.join("\n"))}`;

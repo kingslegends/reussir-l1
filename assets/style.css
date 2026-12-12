@@ -146,6 +146,9 @@ section.bloc { padding-block: 64px; }
 .offre.vedette { background: var(--nuit-2); color: var(--sur-nuit); border-color: var(--or-vif); box-shadow: var(--ombre); }
 .offre .prix { font: 700 2rem var(--titre); font-variant-numeric: tabular-nums; }
 .offre .prix small { font: 500 .9rem var(--texte); opacity: .75; }
+/* Ancien prix barré pendant une offre spéciale */
+.prix-barre { font-weight: 400; font-size: .6em; opacity: .6; margin-right: 4px; white-space: nowrap; }
+.module .pied .prix-barre { font-size: .85em; }
 .offre ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: .95rem; }
 .offre .bouton { margin-top: auto; }
 .offre.vedette .etiquette { color: var(--or-vif); }

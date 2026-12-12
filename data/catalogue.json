@@ -1,4 +1,8 @@
 {
+ "offre": {
+  "nom": "Offre spéciale examens",
+  "fin": "2026-12-31"
+ },
  "produits": [
   {
    "id": "complet",
@@ -22,7 +26,8 @@
     "m13",
     "m14",
     "m15"
-   ]
+   ],
+   "prix_offre": 3000
   },
   {
    "id": "pack-info",
@@ -36,7 +41,8 @@
     "m04",
     "m05",
     "m15"
-   ]
+   ],
+   "prix_offre": 2000
   },
   {
    "id": "m02",

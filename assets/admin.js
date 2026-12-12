@@ -176,10 +176,11 @@
   /* ---------- Nouvelle vente ---------- */
   /* Vente : un ou plusieurs produits, un seul code. */
   const produitsCoches = () => [...document.querySelectorAll("#v-produits input:checked")].map((c) => produits[c.value]).filter(Boolean);
-  const majPrix = () => { $("#v-prix").value = produitsCoches().reduce((s, p) => s + (Number(p.prix) || 0), 0); };
+  // pendant une offre spéciale, le montant proposé est le prix de l'offre
+  const majPrix = () => { $("#v-prix").value = produitsCoches().reduce((s, p) => s + RL1.prixDe(p, catalogue), 0); };
   $("#v-produits").addEventListener("change", majPrix);
   function remplirFormulaire() {
-    $("#v-produits").innerHTML = catalogue.produits.map((p, i) => `<label for="vp-${i}"><input type="checkbox" id="vp-${i}" value="${E(p.id)}"><span>${E(p.titre)}${p.masque ? " (masqué)" : ""}</span><b>${RL1.prix(p.prix)}</b></label>`).join("");
+    $("#v-produits").innerHTML = catalogue.produits.map((p, i) => `<label for="vp-${i}"><input type="checkbox" id="vp-${i}" value="${E(p.id)}"><span>${E(p.titre)}${p.masque ? " (masqué)" : ""}${RL1.enOffre(p, catalogue) ? " (offre)" : ""}</span><b>${RL1.prix(RL1.prixDe(p, catalogue))}</b></label>`).join("");
     majPrix();
   }
 
@@ -404,10 +405,13 @@
 
   function afficherCatalogue() {
     if (!gh.token) $("#produits-etat").innerHTML = `<span class="erreur">Ajoute ton jeton GitHub dans « Réglages » pour pouvoir enregistrer.</span>`;
+    $("#o-nom").value = catalogue.offre?.nom || "";
+    $("#o-fin").value = catalogue.offre?.fin || "";
     $("#produits-corps").innerHTML = catalogue.produits.map((p, i) => `<tr>
       <td>${E(p.titre)}</td>
       <td><span class="type">${p.type === "document" ? "Document" : p.modules.length > 3 ? "Pack" : "Matière"}</span></td>
       <td><input type="number" min="0" step="50" id="pp-${i}" value="${Number(p.prix) || 0}" aria-label="Prix de ${E(p.titre)}"></td>
+      <td><input type="number" min="0" step="50" id="po-${i}" value="${Number(p.prix_offre) > 0 ? Number(p.prix_offre) : ""}" placeholder="—" aria-label="Prix pendant l'offre de ${E(p.titre)}"></td>
       <td><input type="checkbox" id="pv-${i}" ${p.masque ? "" : "checked"} aria-label="${E(p.titre)} en vente"></td>
       <td>${p.type === "document" ? `<button class="btn-lien" type="button" data-modifier="${E(p.id)}">Modifier</button>` : ""}</td></tr>`).join("");
   }
@@ -420,8 +424,16 @@
       const prix = Number($(`#pp-${i}`).value);
       if (!(prix >= 0)) { etat.innerHTML = `<span class="erreur">Un prix est vide ou incorrect.</span>`; return; }
       nouveau.produits[i].prix = Math.round(prix);
+      const brutOffre = $(`#po-${i}`).value.trim();
+      const prixOffre = Number(brutOffre);
+      if (brutOffre && !(prixOffre >= 0)) { etat.innerHTML = `<span class="erreur">Un prix d'offre est incorrect.</span>`; return; }
+      if (brutOffre && prixOffre > 0) nouveau.produits[i].prix_offre = Math.round(prixOffre); else delete nouveau.produits[i].prix_offre;
       if ($(`#pv-${i}`).checked) delete nouveau.produits[i].masque; else nouveau.produits[i].masque = true;
     }
+    const finOffre = $("#o-fin").value;
+    if (finOffre && !/^\d{4}-\d{2}-\d{2}$/.test(finOffre)) { etat.innerHTML = `<span class="erreur">La date de fin de l'offre est incorrecte.</span>`; return; }
+    if (finOffre) nouveau.offre = { nom: $("#o-nom").value.trim() || "Offre spéciale", fin: finOffre };
+    else delete nouveau.offre;
     if (!nouveau.produits.some((p) => !p.masque)) { etat.innerHTML = `<span class="erreur">Garde au moins un produit en vente.</span>`; return; }
     btn.disabled = true;
     etat.textContent = "Enregistrement…";
