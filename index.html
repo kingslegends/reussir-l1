@@ -56,6 +56,7 @@
         <span><b>31</b>examens corrigés</span>
         <span><b>35+</b>mini-projets</span>
       </div>
+      <p class="caution"><span class="sceau" aria-hidden="true">✓</span><span><b>Parcouru par la direction académique</b>Jugé « intéressant », avec le feu vert pour le mettre à disposition des étudiants.</span></p>
     </div>
     <div class="couverture">
       <img src="img/couverture.webp" alt="Couverture du Guide complet de la Licence 1 Informatique et Numérique" width="520" height="735">
@@ -169,6 +170,40 @@
   </div>
 </section>
 
+<section class="bloc" id="avis" style="padding-top:0">
+  <div class="enveloppe">
+    <div class="entete-bloc">
+      <p class="etiquette">Avis des étudiants</p>
+      <h2>Ce qu'en disent ceux qui l'ont.</h2>
+      <p id="avis-resume">Chaque avis est publié après vérification que son auteur a bien le guide.</p>
+    </div>
+    <div class="avis-liste" id="avis-liste"></div>
+    <details class="carte donner-avis">
+      <summary>Tu as le guide ? Donne ton avis</summary>
+      <form class="grille" id="form-avis" novalidate>
+        <div class="deux-champs">
+          <label for="a-prenom">Ton prénom <input id="a-prenom" name="prenom" maxlength="40" autocomplete="given-name" placeholder="Ex. Afi"></label>
+          <label for="a-classe">Ta classe <span class="aide">Facultatif.</span><input id="a-classe" name="classe" maxlength="40" placeholder="Ex. L1 Info, groupe B"></label>
+        </div>
+        <fieldset class="note-etoiles">
+          <legend>Ta note</legend>
+          <div class="radios">
+            <label><input type="radio" name="note" value="5" checked> <span aria-hidden="true">★★★★★</span> 5</label>
+            <label><input type="radio" name="note" value="4"> <span aria-hidden="true">★★★★</span> 4</label>
+            <label><input type="radio" name="note" value="3"> <span aria-hidden="true">★★★</span> 3</label>
+            <label><input type="radio" name="note" value="2"> <span aria-hidden="true">★★</span> 2</label>
+            <label><input type="radio" name="note" value="1"> <span aria-hidden="true">★</span> 1</label>
+          </div>
+        </fieldset>
+        <label for="a-texte">Ton avis <textarea id="a-texte" name="texte" maxlength="400" rows="4" placeholder="Qu'est-ce qui t'a aidé ? Qu'est-ce qui manque ?"></textarea></label>
+        <p class="erreur" id="a-erreur" role="alert" hidden></p>
+        <button class="bouton plein" type="submit">Envoyer mon avis sur WhatsApp</button>
+        <p class="note">Ton avis arrive sur WhatsApp, puis il est publié ici avec ton prénom, une fois vérifié que tu as bien le guide. Les avis sincères sont publiés, qu'ils soient positifs ou négatifs.</p>
+      </form>
+    </details>
+  </div>
+</section>
+
 <section class="bloc" id="faq" style="padding-top:0">
   <div class="enveloppe">
     <div class="entete-bloc">
@@ -182,7 +217,7 @@
       <details><summary>Et les corrigés des exercices ?</summary><p>Les 31 examens sont entièrement corrigés. Les corrigés des exercices arrivent par mises à jour, gratuites pour les acheteurs : ils apparaîtront directement dans ton espace.</p></details>
       <details><summary>On peut acheter à plusieurs ?</summary><p id="faq-groupe">Oui : à partir de 5 étudiants qui achètent le guide complet ensemble, c'est 3 500 F chacun au lieu de 5 000 F. Écris sur WhatsApp pour organiser le groupe. Chaque étudiant reçoit son propre code.</p></details>
       <details><summary>Je peux donner mon code à un ami ?</summary><p>Non. Le code est personnel et ton nom apparaît sur chaque page. Un code partagé est désactivé.</p></details>
-      <details><summary>C'est un document officiel de l'université ?</summary><p>Non. C'est un guide indépendant, écrit par un étudiant, pour aider à réviser. Il ne remplace pas les cours de tes enseignants.</p></details>
+      <details><summary>C'est un document officiel de l'université ?</summary><p>Non. C'est un guide indépendant, écrit par un étudiant, pour aider à réviser. La direction académique l'a parcouru et l'a jugé intéressant, mais il ne remplace pas les cours de tes enseignants.</p></details>
     </div>
   </div>
 </section>

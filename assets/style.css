@@ -115,6 +115,17 @@ body::before {
 .heros .actions .secondaire { color: var(--sur-nuit); }
 .preuves { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 32px; font-size: .92rem; color: #c9d1e4; }
 .preuves b { display: block; font: 700 1.6rem var(--titre); color: #fff; font-variant-numeric: tabular-nums; }
+/* Avis de la direction académique, dans le héros */
+.caution {
+  display: flex; gap: 12px; align-items: flex-start; margin-top: 26px; padding: 12px 14px; max-width: 34em;
+  border: 1px solid rgba(224,173,42,.55); border-radius: 10px; background: rgba(224,173,42,.08);
+  color: #c9d1e4; font-size: .92rem; line-height: 1.45;
+}
+.caution b { display: block; color: #fff; font-weight: 600; }
+.caution .sceau {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--or-vif); color: #1a1405; font-weight: 700; font-size: .95rem;
+}
 .couverture { position: relative; justify-self: center; width: min(320px, 100%); }
 .couverture img { border-radius: 6px; box-shadow: 0 30px 60px rgba(0,0,0,.45); transform: rotate(-2.5deg); }
 .terminal {
@@ -226,6 +237,25 @@ input:focus, select:focus { border-color: var(--or-vif); outline: none; }
 .article button { background: none; border: 0; color: var(--alerte); font: 600 1rem var(--texte); cursor: pointer; padding: 4px 6px; border-radius: 6px; }
 .dans-panier { background: var(--ok) !important; color: #fff !important; box-shadow: none !important; }
 .lien-btn.dans-panier { background: none !important; color: var(--ok) !important; text-decoration: none; }
+
+/* Avis des étudiants */
+.avis-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.avis-carte { background: var(--carte); border: 1px solid var(--ligne); border-radius: var(--r); padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.etoiles { color: var(--or-vif); letter-spacing: .12em; font-size: 1.05rem; }
+.avis-texte { font: 400 1.05rem/1.5 var(--titre); overflow-wrap: anywhere; }
+.avis-auteur { font-size: .88rem; color: var(--encre-douce); }
+.avis-auteur .verifie { color: var(--ok); font-weight: 600; white-space: nowrap; }
+.donner-avis { max-width: 780px; padding: 0 24px; }
+.donner-avis summary { cursor: pointer; padding: 18px 0; font-weight: 600; color: var(--or); }
+.donner-avis[open] summary { border-bottom: 1px dashed var(--ligne); margin-bottom: 16px; }
+.donner-avis form { padding-bottom: 22px; }
+.deux-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .deux-champs { grid-template-columns: 1fr; } }
+fieldset.note-etoiles { border: 0; padding: 0; margin: 0; min-width: 0; }
+fieldset.note-etoiles legend { font-weight: 600; font-size: .92rem; margin-bottom: 8px; }
+.note-etoiles .radios label span { color: var(--or-vif); letter-spacing: .05em; }
+textarea { min-height: 110px; resize: vertical; }
+textarea:focus { border-color: var(--or-vif); outline: none; }
 
 /* FAQ */
 .faq { display: grid; gap: 10px; max-width: 780px; }

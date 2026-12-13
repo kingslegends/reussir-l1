@@ -76,6 +76,7 @@
       <button type="button" role="tab" data-onglet="ventes" aria-selected="false">Ventes</button>
       <button type="button" role="tab" data-onglet="catalogue" aria-selected="false">Catalogue</button>
       <button type="button" role="tab" data-onglet="site" aria-selected="false">Site</button>
+      <button type="button" role="tab" data-onglet="avis" aria-selected="false">Avis</button>
       <button type="button" role="tab" data-onglet="reglages" aria-selected="false">Réglages</button>
     </div>
 
@@ -197,6 +198,33 @@
         <div class="actions-ligne"><button class="bouton" type="submit" id="btn-site">Enregistrer</button></div>
         <p class="note">L'extrait gratuit (PDF) garde les numéros imprimés dessus : si tu changes de numéro, demande-moi de le refaire.</p>
       </form>
+    </div>
+
+    <div data-panneau="avis" hidden>
+      <div class="commande">
+        <form class="carte grille" id="form-avis-admin" novalidate>
+          <h2 style="font-size:1.35rem">Publier un avis</h2>
+          <p class="note">Quand un étudiant t'envoie son avis sur WhatsApp, copie tout son message et colle-le dans la première case : les autres cases se remplissent toutes seules. Vérifie qu'il a bien un code avant de cocher « A le guide ».</p>
+          <label for="av-colle">Message WhatsApp de l'étudiant <span class="aide">Facultatif : tu peux aussi remplir les cases à la main.</span><textarea id="av-colle" rows="4" placeholder="Colle ici le message reçu"></textarea></label>
+          <div class="deux">
+            <label for="av-prenom">Prénom <input id="av-prenom" maxlength="40"></label>
+            <label for="av-classe">Classe <span class="aide">Facultatif.</span><input id="av-classe" maxlength="40"></label>
+          </div>
+          <div class="deux">
+            <label for="av-note">Note <select id="av-note"><option value="5">5 sur 5</option><option value="4">4 sur 5</option><option value="3">3 sur 5</option><option value="2">2 sur 5</option><option value="1">1 sur 5</option></select></label>
+            <label for="av-date">Date <input id="av-date" type="date"></label>
+          </div>
+          <label for="av-texte">Avis <textarea id="av-texte" rows="4" maxlength="400"></textarea></label>
+          <label for="av-verifie" style="display:flex;align-items:center;gap:10px;font-weight:500"><input id="av-verifie" type="checkbox" style="width:auto;min-height:0"> A le guide : j'ai vérifié qu'il a un code</label>
+          <p class="etat" id="avis-etat" role="status"></p>
+          <div class="actions-ligne"><button class="bouton" type="submit" id="btn-avis">Publier l'avis</button></div>
+        </form>
+        <div class="carte">
+          <h2 style="font-size:1.35rem">Avis publiés</h2>
+          <p class="note">Publie les avis sincères, positifs comme négatifs : c'est ce qui rend les autres crédibles.</p>
+          <div id="avis-publies" class="grille" style="margin-top:12px"></div>
+        </div>
+      </div>
     </div>
 
     <div data-panneau="reglages" hidden>

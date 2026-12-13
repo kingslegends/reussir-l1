@@ -214,4 +214,62 @@
     const url = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(lignes.join("\n"))}`;
     window.location.href = url;
   });
+
+  /* Avis des étudiants : publiés depuis l'espace vendeur dans data/avis.json.
+     L'étudiant envoie son avis sur WhatsApp ; rien n'est publié sans vérification. */
+  let avis = [];
+  try {
+    const d = await RL1.chargerJSON("data/avis.json");
+    avis = (Array.isArray(d.avis) ? d.avis : [])
+      .filter((a) => a && a.texte && a.prenom && Number(a.note) >= 1 && Number(a.note) <= 5);
+  } catch (e) {
+    avis = []; // fichier absent ou injoignable : la section reste utilisable, sans avis affichés
+  }
+  const etoiles = (n) => "★".repeat(n) + "☆".repeat(5 - n);
+  const moisAnnee = (iso) => {
+    const d = new Date(`${iso}T12:00:00`);
+    return isNaN(d) ? "" : d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+  };
+  if (avis.length) {
+    avis.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    const moyenne = avis.reduce((s, a) => s + Number(a.note), 0) / avis.length;
+    $("#avis-resume").textContent = `${moyenne.toFixed(1).replace(".", ",")} sur 5, d'après ${avis.length} avis. Chaque avis est publié après vérification que son auteur a bien le guide.`;
+    $("#avis-liste").innerHTML = avis.map((a) => {
+      const n = Math.round(Number(a.note));
+      const infos = [a.classe, moisAnnee(a.date)].filter(Boolean).map(E).join(" · ");
+      return `<article class="avis-carte">
+        <p class="etoiles" role="img" aria-label="Note : ${n} sur 5">${etoiles(n)}</p>
+        <p class="avis-texte">« ${E(a.texte)} »</p>
+        <p class="avis-auteur"><b>${E(a.prenom)}</b>${infos ? ` · ${infos}` : ""}${a.verifie ? ` <span class="verifie">✓ A le guide</span>` : ""}</p>
+      </article>`;
+    }).join("");
+  } else {
+    $("#avis-liste").innerHTML = `<p class="note">Pas encore d'avis publié. Tu as le guide ? Sois le premier à donner le tien.</p>`;
+  }
+
+  $("#form-avis").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const prenom = f.prenom.value.trim();
+    const classe = f.classe.value.trim();
+    const texte = f.texte.value.trim();
+    const err = $("#a-erreur");
+    const manque = [];
+    if (prenom.length < 2) manque.push("ton prénom");
+    if (texte.length < 10) manque.push("ton avis (au moins une phrase)");
+    if (manque.length) {
+      err.textContent = "Il manque " + manque.join(" et ") + ".";
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+    const lignes = [
+      "Bonjour, voici mon avis sur Réussir la L1 :",
+      `• Prénom : ${prenom}`,
+      `• Classe : ${classe || "—"}`,
+      `• Note : ${f.note.value}/5`,
+      `• Avis : ${texte}`,
+    ];
+    window.location.href = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(lignes.join("\n"))}`;
+  });
 })();

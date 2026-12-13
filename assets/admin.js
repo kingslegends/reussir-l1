@@ -161,6 +161,7 @@
     if (nom === "ventes") chargerVentes();
     if (nom === "catalogue") afficherCatalogue();
     if (nom === "site") afficherSite();
+    if (nom === "avis") afficherAvis();
     if (nom === "reglages") {
       $("#g-owner").value = gh.owner;
       $("#g-repo").value = gh.repo;
@@ -638,6 +639,108 @@
     a.download = `ventes_reussir-l1_${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+
+  /* ---------- Avis des étudiants (data/avis.json) ---------- */
+  let avisPublies = [];
+  async function lireAvis() {
+    if (gh.token) {
+      try {
+        const d = await gh.lireBrut("data/avis.json");
+        return Array.isArray(d.avis) ? d.avis : [];
+      } catch (e) {
+        if (e.status === 404) return [];
+        throw e;
+      }
+    }
+    try {
+      const d = await RL1.chargerJSON("data/avis.json");
+      return Array.isArray(d.avis) ? d.avis : [];
+    } catch (e) {
+      return []; // fichier pas encore créé : aucun avis
+    }
+  }
+  function afficherListeAvis() {
+    $("#avis-publies").innerHTML = avisPublies.length
+      ? avisPublies.map((a) => `<div class="article" style="align-items:flex-start">
+          <span><b>${E(a.prenom)}</b> · ${E(a.note)}/5${a.verifie ? " · a le guide" : ""}<br><span class="note">${E(a.texte)}</span></span>
+          <button type="button" data-retirer-avis="${E(a.id)}" aria-label="Retirer l'avis de ${E(a.prenom)}">✕</button>
+        </div>`).join("")
+      : `<p class="note">Aucun avis publié pour l'instant.</p>`;
+  }
+  async function afficherAvis() {
+    if (!$("#av-date").value) $("#av-date").value = new Date().toISOString().slice(0, 10);
+    $("#avis-etat").innerHTML = gh.token ? "" : `<span class="erreur">Ajoute ton jeton GitHub dans « Réglages » pour pouvoir publier.</span>`;
+    $("#avis-publies").innerHTML = `<p class="note">Chargement…</p>`;
+    try {
+      avisPublies = await lireAvis();
+      afficherListeAvis();
+    } catch (e) {
+      $("#avis-publies").innerHTML = `<p class="erreur">${messageGitHub(e)}</p>`;
+    }
+  }
+  // Remplit les cases à partir du message WhatsApp envoyé par le formulaire du site
+  $("#av-colle").addEventListener("input", () => {
+    const t = $("#av-colle").value;
+    const champ = (nom) => { const m = t.match(new RegExp(`•\\s*${nom}\\s*:\\s*(.*)`, "i")); return m ? m[1].trim() : ""; };
+    const prenom = champ("Prénom");
+    if (prenom) $("#av-prenom").value = prenom.slice(0, 40);
+    const classe = champ("Classe");
+    if (classe && classe !== "—") $("#av-classe").value = classe.slice(0, 40);
+    const note = (champ("Note").match(/[1-5]/) || [])[0];
+    if (note) $("#av-note").value = note;
+    const texte = t.match(/•\s*Avis\s*:\s*([\s\S]*)$/i);
+    if (texte) $("#av-texte").value = texte[1].trim().slice(0, 400);
+  });
+  // Relit le fichier juste avant d'écrire, pour ne jamais effacer un avis publié entre-temps
+  async function modifierAvis(changer, message) {
+    const liste = changer(await lireAvis());
+    await gh.publier([{ chemin: "data/avis.json", b64: b64json({ avis: liste }) }], message);
+    avisPublies = liste;
+    afficherListeAvis();
+  }
+  $("#form-avis-admin").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const etat = $("#avis-etat");
+    const prenom = $("#av-prenom").value.trim();
+    const texte = $("#av-texte").value.trim();
+    if (prenom.length < 2 || texte.length < 10) {
+      etat.innerHTML = `<span class="erreur">Il faut au moins le prénom et une phrase d'avis.</span>`;
+      return;
+    }
+    const nouvel = {
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      prenom, classe: $("#av-classe").value.trim(), note: Number($("#av-note").value),
+      texte, date: $("#av-date").value || new Date().toISOString().slice(0, 10),
+      verifie: $("#av-verifie").checked,
+    };
+    $("#btn-avis").disabled = true;
+    etat.textContent = "Publication…";
+    try {
+      await modifierAvis((liste) => [nouvel, ...liste], `Avis de ${prenom}`);
+      $("#form-avis-admin").reset();
+      $("#av-date").value = new Date().toISOString().slice(0, 10);
+      etat.innerHTML = `<span class="succes">Avis publié. Il apparaîtra sur le site d'ici 1 à 2 minutes.</span>`;
+    } catch (e) {
+      etat.innerHTML = `<span class="erreur">${messageGitHub(e)}</span>`;
+    } finally {
+      $("#btn-avis").disabled = false;
+    }
+  });
+  $("#avis-publies").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-retirer-avis]");
+    if (!b) return;
+    const id = b.dataset.retirerAvis;
+    const avis = avisPublies.find((a) => a.id === id);
+    if (!avis || !window.confirm(`Retirer l'avis de ${avis.prenom} du site ?`)) return;
+    const etat = $("#avis-etat");
+    etat.textContent = "Retrait…";
+    try {
+      await modifierAvis((liste) => liste.filter((a) => a.id !== id), `Avis retiré : ${avis.prenom}`);
+      etat.innerHTML = `<span class="succes">Avis retiré. Le site sera à jour d'ici 1 à 2 minutes.</span>`;
+    } catch (e) {
+      etat.innerHTML = `<span class="erreur">${messageGitHub(e)}</span>`;
+    }
   });
 
   /* ---------- Réglages ---------- */
