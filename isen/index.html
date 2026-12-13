@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap ISEN 3 · Entraînement aux épreuves d'entrée en cycle ingénieur</title>
+<meta name="description" content="Entraîne-toi aux 4 épreuves d'entrée en cycle ingénieur ISEN : informatique, électronique, mathématiques, français. Épreuves blanches de 45 minutes, corrigés expliqués, note sur 20 avec les coefficients.">
+<meta property="og:title" content="Cap ISEN 3 · Entraînement aux épreuves d'entrée">
+<meta property="og:description" content="4 épreuves blanches de 45 min, 60 questions corrigées et expliquées, note pondérée sur 20.">
+<meta name="theme-color" content="#0b2b66">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 30 30%22%3E%3Ccircle cx=%2215%22 cy=%2215%22 r=%2213%22 fill=%22%230b2b66%22/%3E%3Cpath d=%22M15 15 L21 8 L17 16.5 Z%22 fill=%22%23d1343d%22/%3E%3Cpath d=%22M15 15 L9 22 L13 13.5 Z%22 fill=%22white%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f3ec; --card:#fffdf8; --ink:#14213d; --muted:#5b6478; --line:rgba(20,33,61,.13);
+  --grid:rgba(11,43,102,.06); --blue:#0b2b66; --blue2:#1d4ed8; --red:#d1343d; --ok:#1f7a4d;
+  --okbg:rgba(31,122,77,.10); --kobg:rgba(209,52,61,.09); --sel:rgba(29,78,216,.10);
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --cond:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#081c44; --card:rgba(255,255,255,.055); --ink:#eef3ff; --muted:#a9b7d6; --line:rgba(255,255,255,.15);
+    --grid:rgba(255,255,255,.05); --blue:#9cc2ff; --blue2:#7fb0ff; --red:#ff6b72; --ok:#5fd39a;
+    --okbg:rgba(95,211,154,.13); --kobg:rgba(255,107,114,.13); --sel:rgba(127,176,255,.16); }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:24px 24px;min-height:100vh}
+a{color:var(--blue2)}
+button{font:inherit;color:inherit}
+code,pre{font-family:var(--mono);font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code{font-size:.92em;background:var(--sel);padding:.05em .35em;border-radius:4px}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px/1 var(--cond);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.logo .red{color:var(--red)}
+.top small{font:500 12px/1 var(--mono);color:var(--muted)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:trace 1.4s cubic-bezier(.6,.1,.2,1) .2s forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.needle{transform-origin:15px 15px;animation:swing 1.8s cubic-bezier(.3,1.6,.5,1) .6s both}
+@keyframes swing{from{transform:rotate(-120deg)}to{transform:rotate(0)}}
+
+/* accueil */
+.hero{padding:44px 0 18px}
+.kicker{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+h1{font:700 clamp(40px,9vw,76px)/1.04 var(--cond);margin:12px 0 10px;letter-spacing:-.01em}
+h1 .u{position:relative;white-space:nowrap}
+h1 .u svg{position:absolute;left:0;right:0;bottom:-3px;width:100%;height:10px;overflow:visible}
+.lead{font-size:18px;max-width:640px;color:var(--muted);margin:18px 0 22px}
+.lead b{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--ink);background:var(--card);
+  padding:11px 16px;border-radius:10px;font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.btn.main{background:var(--ink);color:var(--paper)}
+.btn.main:hover{box-shadow:3px 3px 0 var(--red)}
+.btn.ghost{border-color:var(--line);background:transparent}
+.btn.small{padding:8px 12px;font-size:14px;border-radius:8px}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.meta{font:500 13px/1.4 var(--mono);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:30px 0 8px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.stat b{display:block;font:700 26px/1.1 var(--cond)}
+.stat span{font:500 12px/1.3 var(--mono);color:var(--muted)}
+.prio{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--kobg);border-radius:0 10px 10px 0;font-size:15px}
+h2{font:700 28px/1.1 var(--cond);margin:44px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{position:relative;border:1.5px solid var(--ink);border-radius:14px;background:var(--card);padding:18px 18px 16px;
+  opacity:0;transform:translateY(14px);animation:up .55s cubic-bezier(.2,.8,.2,1) forwards}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(4){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.card .coef{position:absolute;top:14px;right:14px;font:600 12px/1 var(--mono);border:1.5px solid var(--red);color:var(--red);
+  padding:5px 7px;border-radius:6px;transform:rotate(3deg)}
+.card h3{font:700 22px/1.1 var(--cond);margin:0 0 4px;padding-right:70px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.card .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;border-bottom:1px dashed var(--line);padding:0 0 10px}
+.steps li::before{content:counter(s);font:700 15px/32px var(--mono);text-align:center;border:1.5px solid var(--ink);border-radius:50%;width:32px;height:32px}
+.note{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin:26px 0 0}
+footer{margin:46px 0 30px;font-size:13px;color:var(--muted)}
+footer .wrap{border-top:1px solid var(--line);padding-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+/* épreuve */
+.view{display:none}
+.view.on{display:block}
+.qtop{position:sticky;top:56px;z-index:4;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.qtop .wrap{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.qtitle{font:700 17px/1.1 var(--cond)}
+.qtitle span{display:block;font:500 12px/1.3 var(--mono);color:var(--muted)}
+.timer{font:600 20px/1 var(--mono);padding:7px 10px;border:1.5px solid var(--ink);border-radius:8px;min-width:84px;text-align:center}
+.timer.late{border-color:var(--red);color:var(--red);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.prog{height:4px;background:var(--line);margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
+.qcard{margin:22px 0;border:1.5px solid var(--ink);border-radius:16px;background:var(--card);padding:20px}
+.qnum{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.qtext{font-size:19px;font-weight:600;margin:10px 0 14px;line-height:1.45}
+pre.code{margin:0 0 16px;padding:14px;border-radius:10px;background:#0f1a33;color:#e6edff;overflow-x:auto;font-size:14.5px;line-height:1.55}
+@media (prefers-color-scheme:dark){pre.code{background:rgba(0,0,0,.35)}}
+.opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;width:100%;cursor:pointer;
+  border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:12px;font-size:16px;line-height:1.4;
+  transition:border-color .15s,background .15s,transform .12s}
+.opt:hover{border-color:var(--ink)}
+.opt:active{transform:scale(.99)}
+.opt .k{font:600 14px/30px var(--mono);text-align:center;border:1.5px solid var(--line);border-radius:8px;width:30px;height:30px}
+.opt.sel{border-color:var(--blue2);background:var(--sel)}
+.opt.sel .k{border-color:var(--blue2);background:var(--blue2);color:#fff}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.good .k{border-color:var(--ok);background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--kobg)}
+.opt.bad .k{border-color:var(--red);background:var(--red);color:#fff}
+.opt[disabled]{cursor:default}
+.opt[disabled]:hover{transform:none}
+.expl{margin-top:16px;padding:14px;border-radius:12px;font-size:15.5px;animation:up .35s ease forwards;opacity:0;transform:translateY(6px)}
+.expl.good{background:var(--okbg);border-left:4px solid var(--ok)}
+.expl.bad{background:var(--kobg);border-left:4px solid var(--red)}
+.expl b{display:block;margin-bottom:4px}
+.qnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px}
+.dot{width:34px;height:34px;border-radius:8px;border:1.5px solid var(--line);background:transparent;font:600 13px/1 var(--mono);cursor:pointer}
+.dot.done{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dot.cur{outline:2px solid var(--red);outline-offset:2px}
+.confirm{display:none;margin:0 0 16px;padding:14px;border:1.5px solid var(--red);border-radius:12px;background:var(--kobg)}
+.confirm.on{display:block}
+.confirm p{margin:0 0 10px}
+
+/* résultats */
+.resHead{text-align:center;padding:34px 0 6px}
+.big{font:700 clamp(64px,18vw,120px)/1 var(--cond);letter-spacing:-.02em}
+.big small{font-size:.35em;color:var(--muted)}
+.stamp{display:inline-block;margin-top:10px;font:700 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--red);
+  border:2.5px solid var(--red);padding:8px 12px;border-radius:6px;transform:rotate(-4deg) scale(1.6);opacity:0;
+  animation:stamp .45s cubic-bezier(.2,1.6,.4,1) .9s forwards}
+@keyframes stamp{to{transform:rotate(-4deg) scale(1);opacity:1}}
+.subnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0}
+.subnotes div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.subnotes b{font:700 22px/1.1 var(--cond);display:block}
+.subnotes span{font:500 12px/1.3 var(--mono);color:var(--muted)}
+.resActions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 8px}
+.corr{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0}
+.corr article{min-width:0;overflow-wrap:anywhere}
+.corr article{border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:10px;padding:12px 14px;background:var(--card)}
+.corr article.ko{border-left-color:var(--red)}
+.corr h4{margin:0 0 6px;font-size:15.5px;line-height:1.4}
+.corr p{margin:4px 0;font-size:14.5px}
+.corr .lab{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:10px}.stat b{font-size:22px}
+  .qtext{font-size:17.5px}.top small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card,.expl{opacity:1;transform:none}.draw{stroke-dashoffset:0}.stamp{opacity:1;transform:rotate(-4deg)}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" id="toHome" aria-label="Cap ISEN 3, accueil">
+      <svg viewBox="0 0 30 30" aria-hidden="true" fill="none">
+        <circle class="draw" pathLength="1" cx="15" cy="15" r="12.5" stroke="currentColor" stroke-width="2"/>
+        <g class="needle"><path d="M15 15 L21 8 L17 16.5 Z" fill="var(--red)"/><path d="M15 15 L9 22 L13 13.5 Z" fill="currentColor"/></g>
+      </svg>
+      <span>Cap <span class="red">ISEN</span> 3</span>
+    </a>
+    <small>entraînement · cycle ingénieur</small>
+  </div>
+</header>
+
+<main>
+<!-- ===== ACCUEIL ===== -->
+<section class="view on" id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="kicker">Prépa → cycle ingénieur · rentrée 2027</div>
+      <h1>Arrive prêt aux <span class="u">épreuves<svg viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M3 11 C 70 3, 160 15, 297 6" stroke="var(--red)" stroke-width="4" stroke-linecap="round" fill="none"/></svg></span> d'entrée.</h1>
+      <p class="lead">Les <b>4 matières</b>, la <b>durée de 45 minutes</b> et les <b>coefficients</b> du règlement officiel des tests d'entrée en cycle ingénieur de l'ISEN Méditerranée. 60 questions corrigées et expliquées, une note sur 20, et tes erreurs gardées pour les retravailler.</p>
+      <div class="cta">
+        <button class="btn main" id="goFull">Concours blanc complet</button>
+        <span class="meta">4 épreuves × 45 min · note pondérée /20</span>
+      </div>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="stAvg">—</b><span>meilleure moyenne pondérée</span></div>
+        <div class="stat"><b id="stDone">0/4</b><span>épreuves blanches passées</span></div>
+        <div class="stat"><b id="stMiss">0</b><span>questions à revoir</span></div>
+      </div>
+      <div class="prio" id="prio">Commence par une épreuve en mode entraînement : la correction s'affiche après chaque réponse.</div>
+    </div>
+
+    <h2>Les 4 épreuves</h2>
+    <p class="sub">« S'entraîner » corrige au fur et à mesure. « Épreuve 45 min » te met en conditions réelles : chrono, correction à la fin.</p>
+    <div class="grid" id="cards"></div>
+
+    <h2>À revoir</h2>
+    <p class="sub" id="missTxt">Les questions ratées s'ajoutent ici. Une question disparaît de la liste quand tu la réussis.</p>
+    <button class="btn" id="goMiss" disabled>Retravailler mes erreurs</button>
+
+    <h2>Ton plan en 3 temps</h2>
+    <ol class="steps">
+      <li><div><b>Fais chaque matière une fois en mode entraînement.</b> Lis toutes les explications, même quand tu as juste : c'est là qu'on apprend les pièges.</div></li>
+      <li><div><b>Vide ta liste « À revoir ».</b> Recommence jusqu'à zéro erreur. Commence par l'informatique et l'électronique : coefficient 3 chacune.</div></li>
+      <li><div><b>Passe le concours blanc complet en conditions réelles.</b> Téléphone en mode avion, brouillon et stylo, sans calculatrice, 3 heures d'affilée. Vise 14 de moyenne pondérée.</div></li>
+    </ol>
+
+    <p class="note">Outil d'entraînement indépendant, créé par David Kougbando, étudiant en prépa à l'ISTB Lomé. Il n'est pas affilié à l'ISEN Méditerranée ni à l'ISTB. Matières, durée et coefficients viennent du règlement des tests d'entrée en cycle ingénieur de l'ISEN Méditerranée (statut étudiant) : mathématiques coef. 2, informatique coef. 3, électronique coef. 3, français coef. 1. Le règlement ne dit pas si les épreuves sont des QCM : les questions d'ici sont des exercices d'entraînement sur ces thèmes, pas des sujets officiels. Ta progression reste sur ton téléphone.</p>
+    <p style="margin-top:12px"><button class="btn ghost small" id="reset">Effacer ma progression</button> <span class="meta" id="resetMsg"></span></p>
+  </div>
+</section>
+
+<!-- ===== ÉPREUVE ===== -->
+<section class="view" id="quiz" aria-labelledby="qT">
+  <div class="qtop">
+    <div class="wrap">
+      <div class="qtitle" id="qT">—<span id="qMode">—</span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="timer" id="timer" hidden>45:00</div>
+        <button class="btn ghost small" id="quit">Quitter</button>
+      </div>
+    </div>
+    <div class="wrap"><div class="prog"><i id="progBar"></i></div></div>
+  </div>
+  <div class="wrap">
+    <div class="confirm" id="quitBox"><p>Quitter maintenant ? Cette épreuve ne sera pas notée.</p>
+      <button class="btn small" id="quitYes">Oui, quitter</button> <button class="btn ghost small" id="quitNo">Continuer</button></div>
+    <div class="qcard" id="qcard"></div>
+    <div class="qnav" id="qnav"></div>
+    <div class="dots" id="dots" aria-label="Aller à une question"></div>
+    <div class="confirm" id="handBox"><p id="handTxt"></p>
+      <button class="btn small main" id="handYes">Rendre quand même</button> <button class="btn ghost small" id="handNo">Revenir</button></div>
+  </div>
+</section>
+
+<!-- ===== RÉSULTATS ===== -->
+<section class="view" id="res">
+  <div class="wrap">
+    <div class="resHead">
+      <div class="kicker" id="rKick">Résultat</div>
+      <div class="big" id="rNote">0<small>/20</small></div>
+      <div class="meta" id="rMeta"></div>
+      <div class="stamp" id="rStamp">—</div>
+    </div>
+    <div class="subnotes" id="rSubs"></div>
+    <div class="resActions" id="rAct"></div>
+    <h2 id="rCorrT">Correction</h2>
+    <div class="corr" id="rCorr"></div>
+    <div class="resActions"><button class="btn" data-home>Retour à l'accueil</button></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Cap ISEN 3 · conçu et développé par David Kougbando · Lomé, 2026</span><a href="https://github.com/kingslegends" target="_blank" rel="noopener">github.com/kingslegends</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var SITE = "https://kingslegends.github.io/reussir-l1/isen/";
+var MINUTES = 45;
+var SUBJ = {
+  info:  {n:"Informatique",   c:3, t:"Algorithmique · Python et C · réseaux · Linux"},
+  elec:  {n:"Électronique",   c:3, t:"Analogique et numérique"},
+  maths: {n:"Mathématiques",  c:2, t:"Analyse · complexes · matrices · suites · probabilités"},
+  fr:    {n:"Français",       c:1, t:"Vocabulaire · grammaire · conjugaison · compréhension"}
+};
+var ORDER = ["info","elec","maths","fr"];
+var COEF_TOTAL = 9;
+
+/* Banque de questions : la bonne réponse est toujours la première de "o" ; l'ordre est mélangé à l'affichage. */
+var Q = [
+/* ---------- INFORMATIQUE ---------- */
+{id:"i1",s:"info",q:"Qu'affiche ce code Python ?",code:"print(len([x for x in range(10) if x % 3 == 0]))",o:["`4`","`3`","`10`","`9`"],e:"Les multiples de 3 entre 0 et 9 sont 0, 3, 6 et 9 : quatre valeurs. Piège classique : 0 est bien un multiple de 3."},
+{id:"i2",s:"info",q:"Qu'affiche ce code Python ?",code:"a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",o:["`[1, 2, 3, 4]`","`[1, 2, 3]`","`[4, 1, 2, 3]`","Une erreur"],e:"b = a ne copie pas la liste : a et b désignent le même objet. Modifier b modifie donc a. Pour une vraie copie, on écrit b = a.copy()."},
+{id:"i3",s:"info",q:"Qu'affiche ce code Python ?",code:"print(7 // 2, 7 % 2, 2 ** 3)",o:["`3 1 8`","`3.5 1 6`","`3 1 6`","`3.5 0 8`"],e:"// est la division entière (3), % donne le reste (1) et ** la puissance (2 puissance 3 = 8)."},
+{id:"i4",s:"info",q:"Que fait cette commande Linux ?",code:'grep "erreur" log.txt | wc -l',o:["Elle compte les lignes de log.txt qui contiennent « erreur »","Elle supprime les lignes qui contiennent « erreur »","Elle compte tous les mots du fichier","Elle crée un fichier nommé erreur"],e:"grep garde seulement les lignes qui contiennent le mot. Le tube | envoie ces lignes à wc -l, qui les compte."},
+{id:"i5",s:"info",q:"Qu'affiche ce code Python ?",code:"def f(n):\n    return n if n < 2 else f(n-1) + f(n-2)\n\nprint(f(7))",o:["`13`","`8`","`21`","`7`"],e:"C'est la suite de Fibonacci : f(0) à f(7) valent 0, 1, 1, 2, 3, 5, 8, 13. Donc f(7) = 13."},
+{id:"i6",s:"info",q:"Que vaut x après ce code C ?",code:"int x = 5;\nint *p = &x;\n*p = *p + 2;",o:["`7`","`5`","L'adresse de x plus 2","Une erreur de compilation"],e:"p pointe sur x. Écrire *p revient à écrire x : on fait donc x = x + 2, soit 7."},
+{id:"i7",s:"info",q:"Qu'affiche ce code C ?",code:'int t[5] = {1, 2, 3};\nprintf("%d", t[3]);',o:["`0`","`3`","Une valeur imprévisible","Une erreur de compilation"],e:"Quand un tableau est initialisé en partie, les cases restantes sont mises à zéro. t[3], la 4e case, vaut donc 0."},
+{id:"i8",s:"info",q:"Qu'affiche ce code C ?",code:'printf("%d %.1f", 7 / 2, 7 / 2.0);',o:["`3 3.5`","`3.5 3.5`","`3 3.0`","`4 3.5`"],e:"7 / 2 entre deux entiers donne une division entière : 3, on tronque. Avec 2.0, le calcul se fait en réel : 3.5."},
+{id:"i9",s:"info",q:"Qu'affiche ce code C ?",code:'int s = 0;\nfor (int i = 1; i <= 4; i++) s += i * i;\nprintf("%d", s);',o:["`30`","`16`","`10`","`14`"],e:"On additionne les carrés de 1 à 4 : 1 + 4 + 9 + 16 = 30."},
+{id:"i10",s:"info",q:"Recherche dichotomique dans un tableau trié de 1 000 éléments : combien de comparaisons au maximum ?",o:["10","500","1 000","100"],e:"Chaque comparaison coupe la zone de recherche en deux. 2 puissance 10 = 1 024, c'est plus que 1 000 : 10 comparaisons suffisent. La complexité est en O(log n)."},
+{id:"i11",s:"info",q:"Quelle est la complexité de ce code en fonction de n ?",code:"for i in range(n):\n    for j in range(n):\n        total += i * j",o:["O(n²)","O(n)","O(log n)","O(2n)"],e:"Deux boucles imbriquées de n tours chacune : n × n opérations, donc O(n²)."},
+{id:"i12",s:"info",q:"Combien d'adresses utilisables pour des machines dans un sous-réseau en /27 ?",o:["30","32","62","14"],e:"Un /27 laisse 32 − 27 = 5 bits pour les machines : 2 puissance 5 = 32 adresses. On retire l'adresse du réseau et celle de diffusion : 30."},
+{id:"i13",s:"info",q:"Quelle est l'adresse du réseau de la machine 192.168.1.130/26 ?",o:["192.168.1.128","192.168.1.0","192.168.1.192","192.168.1.64"],e:"Un /26 découpe le dernier octet en blocs de 64 : 0, 64, 128, 192. 130 tombe dans le bloc 128 à 191. Réseau : .128 ; diffusion : .191."},
+{id:"i14",s:"info",q:"À quelle couche du modèle OSI travaille principalement un routeur ?",o:["Couche 3, réseau","Couche 2, liaison","Couche 4, transport","Couche 7, application"],e:"Le routeur aiguille les paquets selon les adresses IP : c'est la couche 3, réseau. Le commutateur travaille surtout en couche 2, avec les adresses MAC."},
+{id:"i15",s:"info",q:"Après la commande chmod 640 rapport.txt, quels sont les droits du fichier ?",o:["`rw-r-----`","`rw-rw----`","`rwxr-----`","`r--rw----`"],e:"6 = 4 + 2 : lecture et écriture pour le propriétaire. 4 : lecture pour le groupe. 0 : rien pour les autres."},
+/* ---------- ÉLECTRONIQUE ---------- */
+{id:"e1",s:"elec",q:"Une résistance de 220 Ω est traversée par un courant de 50 mA. Quelle est la tension à ses bornes ?",o:["11 V","4,4 V","110 V","1,1 V"],e:"Loi d'Ohm : U = R × I = 220 × 0,050 = 11 V. Pense à convertir les milliampères en ampères."},
+{id:"e2",s:"elec",q:"Deux résistances de 300 Ω et 600 Ω sont montées en parallèle. Quelle est la résistance équivalente ?",o:["200 Ω","900 Ω","450 Ω","300 Ω"],e:"En parallèle : R = (R1 × R2) / (R1 + R2) = 180 000 / 900 = 200 Ω. Le résultat est toujours plus petit que la plus petite des deux."},
+{id:"e3",s:"elec",q:"Pont diviseur : entrée 12 V, R1 = 10 kΩ en haut, R2 = 5 kΩ en bas. Quelle tension aux bornes de R2 ?",o:["4 V","8 V","6 V","2,4 V"],e:"Vs = Ve × R2 / (R1 + R2) = 12 × 5 / 15 = 4 V."},
+{id:"e4",s:"elec",q:"Quelle puissance dissipe une résistance de 24 Ω alimentée sous 12 V ?",o:["6 W","288 W","2 W","0,5 W"],e:"P = U² / R = 144 / 24 = 6 W. Autre chemin : I = U / R = 0,5 A, puis P = U × I = 6 W."},
+{id:"e5",s:"elec",q:"Circuit RC avec R = 10 kΩ et C = 100 µF. Quelle est la constante de temps τ ?",o:["1 s","0,1 s","10 s","1 ms"],e:"τ = R × C = 10 000 × 0,0001 = 1 s. Au bout de τ, le condensateur est chargé à environ 63 % ; au bout de 5τ, on le considère chargé."},
+{id:"e6",s:"elec",q:"Une diode au silicium qui conduit a une tension à ses bornes d'environ :",o:["0,7 V","0 V","5 V","1,5 V"],e:"Le seuil d'une diode au silicium est d'environ 0,6 à 0,7 V. Les LED ont un seuil plus élevé, souvent entre 1,8 et 3 V selon la couleur."},
+{id:"e7",s:"elec",q:"Amplificateur inverseur : Rf = 100 kΩ, Re = 10 kΩ, tension d'entrée 0,2 V. Quelle tension de sortie ?",o:["−2 V","2 V","−0,02 V","2,2 V"],e:"Le gain d'un inverseur vaut −Rf / Re = −10. Sortie : −10 × 0,2 = −2 V. Le signe moins traduit l'inversion."},
+{id:"e8",s:"elec",q:"Deux condensateurs de 6 µF et 3 µF sont montés en série. Quelle est la capacité équivalente ?",o:["2 µF","9 µF","4,5 µF","18 µF"],e:"Des condensateurs en série se calculent comme des résistances en parallèle : (6 × 3) / (6 + 3) = 2 µF."},
+{id:"e9",s:"elec",q:"Une tension sinusoïdale a une amplitude de 10 V. Sa valeur efficace vaut environ :",o:["7,07 V","10 V","5 V","14,1 V"],e:"Pour une sinusoïde, Veff = Vmax / √2 = 10 / 1,414, soit environ 7,07 V."},
+{id:"e10",s:"elec",q:"Quelle est la sortie d'une porte NON-ET (NAND) quand A = 1 et B = 1 ?",o:["0","1","Indéterminée","Elle dépend de l'horloge"],e:"Une NAND, c'est un ET suivi d'un NON. 1 ET 1 = 1, puis NON donne 0. C'est le seul cas où une NAND sort 0."},
+{id:"e11",s:"elec",q:"Simplifie l'expression logique A + A·B.",o:["A","B","A·B","A + B"],e:"Loi d'absorption : A + A·B = A·(1 + B) = A·1 = A."},
+{id:"e12",s:"elec",q:"D'après les lois de De Morgan, NON(A·B) est égal à :",o:["NON A + NON B","NON A · NON B","A + B","NON(A + B)"],e:"Le complément d'un produit est la somme des compléments : NON(A·B) = NON A + NON B."},
+{id:"e13",s:"elec",q:"Que vaut le nombre binaire 1011 0110 en hexadécimal ?",o:["B6","D6","B9","6B"],e:"On lit par paquets de 4 bits : 1011 = B et 0110 = 6. Résultat : B6, soit 182 en décimal."},
+{id:"e14",s:"elec",q:"Quelle est la représentation de −20 en complément à deux sur 8 bits ?",o:["11101100","10010100","11101011","00010100"],e:"20 s'écrit 00010100. On inverse tous les bits : 11101011. Puis on ajoute 1 : 11101100."},
+{id:"e15",s:"elec",q:"Combien de bascules faut-il au minimum pour un compteur de 0 à 9 ?",o:["4","3","10","5"],e:"Il faut 10 états. 3 bascules donnent 2 puissance 3 = 8 états, c'est trop peu ; 4 bascules en donnent 16, c'est suffisant."},
+/* ---------- MATHÉMATIQUES ---------- */
+{id:"m1",s:"maths",q:"Quelle est la dérivée de f(x) = x²·eˣ ?",o:["(x² + 2x)·eˣ","2x·eˣ","x²·eˣ","2x·eˣ + x²"],e:"Dérivée d'un produit : (uv)' = u'v + uv'. Ici 2x·eˣ + x²·eˣ = (x² + 2x)·eˣ."},
+{id:"m2",s:"maths",q:"Calcule l'intégrale de 0 à 1 de (3x² + 1) dx.",o:["2","4","1","3"],e:"Une primitive est x³ + x. Entre 0 et 1 : (1 + 1) − 0 = 2."},
+{id:"m3",s:"maths",q:"Quelle est la limite en +∞ de (2x² + 1) / (x² − 3) ?",o:["2","+∞","0","−1/3"],e:"À l'infini, on garde les termes de plus haut degré : 2x² / x² = 2."},
+{id:"m4",s:"maths",q:"Quelle est la limite quand x tend vers 0 de ln(1 + x) / x ?",o:["1","0","+∞","Elle n'existe pas"],e:"C'est une limite de référence : près de 0, ln(1 + x) se comporte comme x, donc le quotient tend vers 1."},
+{id:"m5",s:"maths",q:"Que vaut (1 + i)², avec i² = −1 ?",o:["2i","2","0","1 + 2i"],e:"(1 + i)² = 1 + 2i + i² = 1 + 2i − 1 = 2i."},
+{id:"m6",s:"maths",q:"Quelle est la forme exponentielle de 1 + i√3 ?",o:["2·e^(iπ/3)","2·e^(iπ/6)","4·e^(iπ/3)","√3·e^(iπ/3)"],e:"Module : √(1 + 3) = 2. Argument : cos θ = 1/2 et sin θ = √3/2, donc θ = π/3."},
+{id:"m7",s:"maths",q:"Quel est le déterminant de la matrice [[2, 1], [3, 4]] ?",o:["5","11","8","−5"],e:"Pour une matrice 2×2 [[a, b], [c, d]], det = ad − bc = 2×4 − 1×3 = 5."},
+{id:"m8",s:"maths",q:"Que donne le produit [[1, 2], [0, 1]] × [[1, 0], [3, 1]] ?",o:["[[7, 2], [3, 1]]","[[1, 0], [0, 1]]","[[1, 2], [3, 7]]","[[7, 3], [2, 1]]"],e:"Ligne fois colonne : 1×1 + 2×3 = 7 ; 1×0 + 2×1 = 2 ; 0×1 + 1×3 = 3 ; 0×0 + 1×1 = 1."},
+{id:"m9",s:"maths",q:"Résous dans ℝ : e^(2x) = 9.",o:["x = ln 3","x = ln 9","x = 3","x = 9/2"],e:"On applique ln : 2x = ln 9 = 2 ln 3, donc x = ln 3."},
+{id:"m10",s:"maths",q:"Que vaut la somme 1 + 2 + 4 + … + 2⁹ ?",o:["1 023","1 024","512","2 047"],e:"Somme géométrique de raison 2 : (2¹⁰ − 1) / (2 − 1) = 1 023."},
+{id:"m11",s:"maths",q:"Suite arithmétique avec u₀ = 3 et raison r = 4. Que vaut u₁₀ ?",o:["43","40","47","39"],e:"uₙ = u₀ + n·r, donc u₁₀ = 3 + 10 × 4 = 43."},
+{id:"m12",s:"maths",q:"On lance deux dés équilibrés. Quelle est la probabilité que la somme fasse 7 ?",o:["1/6","1/12","7/36","1/36"],e:"6 cas favorables sur 36 : (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). 6/36 = 1/6."},
+{id:"m13",s:"maths",q:"De combien de façons peut-on choisir 2 délégués parmi 5 étudiants ?",o:["10","20","25","5"],e:"L'ordre ne compte pas : c'est une combinaison, C(5,2) = (5 × 4) / 2 = 10."},
+{id:"m14",s:"maths",q:"Quelle fonction vérifie y' = 3y et y(0) = 2 ?",o:["y = 2·e^(3x)","y = 3·e^(2x)","y = 2x + 3","y = e^(3x) + 1"],e:"Les solutions de y' = ay sont y = C·e^(ax). Avec y(0) = C = 2, on obtient y = 2·e^(3x)."},
+{id:"m15",s:"maths",q:"Quelle est la dérivée de g(x) = ln(x² + 1) ?",o:["2x / (x² + 1)","1 / (x² + 1)","2x·ln(x² + 1)","1 / (2x)"],e:"(ln u)' = u' / u, avec u = x² + 1 et u' = 2x."},
+/* ---------- FRANÇAIS ---------- */
+{id:"f1",s:"fr",q:"Complète : « Il faut que tu ___ demain. » (venir)",o:["viennes","viens","venais","viendras"],e:"« Il faut que » impose le subjonctif : que tu viennes."},
+{id:"f2",s:"fr",q:"Complète : « Si j'avais su, je ___. » (venir)",o:["serais venu","serai venu","aurais venu","venais"],e:"Si + plus-que-parfait appelle le conditionnel passé. Venir se conjugue avec être : je serais venu."},
+{id:"f3",s:"fr",q:"Quelle orthographe est correcte ?",o:["Les lettres que j'ai écrites","Les lettres que j'ai écrit","Les lettres que j'ai écrits","Les lettres que j'ai écrite"],e:"Avec avoir, le participe passé s'accorde avec le COD placé avant. Ici le COD « que » reprend « les lettres », féminin pluriel."},
+{id:"f4",s:"fr",q:"Quelle phrase est correcte ?",o:["Elles se sont lavé les mains.","Elles se sont lavées les mains.","Elles se sont lavés les mains.","Elles se sont lavée les mains."],e:"Le COD est « les mains », placé après le verbe : pas d'accord. « Se » est ici un complément indirect (laver les mains à elles)."},
+{id:"f5",s:"fr",q:"Quel est le passé simple de prendre à la 3e personne du pluriel ?",o:["ils prirent","ils prenèrent","ils prendirent","ils prenaient"],e:"Prendre fait je pris, il prit, ils prirent. « Ils prenaient » est l'imparfait."},
+{id:"f6",s:"fr",q:"Complète : « Je ne sais pas ___ il viendra. »",o:["quand","quant","qu'en","camp"],e:"« Quand » indique le moment. « Quant à » veut dire « en ce qui concerne », et « qu'en » est la contraction de « que en »."},
+{id:"f7",s:"fr",q:"Complète : « Je ___ ai rendu leurs cahiers. »",o:["leur","leurs","leurent","l'eurs"],e:"Devant un verbe, « leur » est un pronom (à eux) et ne prend jamais de s. Devant un nom au pluriel, le déterminant prend un s : leurs cahiers."},
+{id:"f8",s:"fr",q:"Quel est le synonyme de « pérenne » ?",o:["durable","passager","coûteux","rapide"],e:"Pérenne signifie qui dure longtemps. Son contraire serait éphémère ou passager."},
+{id:"f9",s:"fr",q:"Complète : « Le juge lui a ___ une amende. »",o:["infligé","affligé","infecté","inflexé"],e:"Infliger, c'est imposer une peine. Affliger veut dire attrister profondément : ce sont deux paronymes."},
+{id:"f10",s:"fr",q:"Quelle phrase est correcte ?",o:["Il faut pallier ce manque.","Il faut pallier à ce manque.","Il faut palier ce manque.","Il faut palier à ce manque."],e:"Pallier se construit sans « à » : on pallie quelque chose. Il s'écrit avec deux l ; un palier, avec un seul l, c'est un étage."},
+{id:"f11",s:"fr",q:"Dans « le projet dont je te parle », quelle est la nature du mot « dont » ?",o:["Un pronom relatif","Une conjonction de coordination","Une préposition","Un adverbe"],e:"« Dont » est un pronom relatif : il reprend « le projet » et introduit la proposition relative (je te parle de ce projet)."},
+{id:"f12",s:"fr",q:"« Bien que le prototype fonctionne, l'équipe reste prudente. » Quel lien logique exprime « bien que » ?",o:["La concession","La cause","La conséquence","Le but"],e:"« Bien que » admet un fait tout en lui opposant un autre : c'est une concession. Il est toujours suivi du subjonctif, ici « fonctionne »."},
+{id:"f13",s:"fr",q:"Complète : « ___ tu fasses, fais-le avec sérieux. »",o:["Quoi que","Quoique","Quelque","Quel que"],e:"En deux mots, « quoi que » veut dire « quelle que soit la chose que ». En un mot, « quoique » veut dire « bien que »."},
+{id:"f14",s:"fr",q:"Futur simple de courir : « Demain, nous ___ le semi-marathon. »",o:["courrons","courons","courirons","courerons"],e:"Au futur, courir prend deux r : nous courrons. Avec un seul r, « nous courons » est le présent."},
+{id:"f15",s:"fr",q:"Complète : « Vous trouverez les pièces ___ à ce courriel. »",o:["ci-jointes","ci-joint","ci-jointe","ci-joints"],e:"Placé après le nom, « ci-joint » s'accorde comme un adjectif : les pièces ci-jointes, au féminin pluriel. En tête de phrase il reste invariable : « Ci-joint les pièces »."}
+];
+var BYID = {}; Q.forEach(function(q){ BYID[q.id] = q; });
+
+/* ---------- Sauvegarde locale (peut être indisponible : on continue sans) ---------- */
+var KEY = "capisen.v1";
+var mem = {best:{}, avg:null, miss:[]};
+function load(){
+  try{ var raw = window.localStorage.getItem(KEY); if(raw){ var d = JSON.parse(raw);
+    if(d && typeof d === "object"){ mem.best = d.best || {}; mem.avg = (typeof d.avg === "number") ? d.avg : null;
+      mem.miss = Array.isArray(d.miss) ? d.miss.filter(function(id){ return BYID[id]; }) : []; } } }
+  catch(err){ /* stockage indisponible ou données illisibles : progression non conservée */ }
+}
+function save(){
+  try{ window.localStorage.setItem(KEY, JSON.stringify(mem)); }
+  catch(err){ /* stockage plein ou bloqué : la séance continue sans sauvegarde */ }
+}
+
+/* ---------- Outils ---------- */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmt(s){ return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>"); }
+function plain(s){ return String(s).replace(/`/g, ""); }
+function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function note20(ok, n){ return n ? Math.round(ok / n * 200) / 10 : 0; }
+function nf(x){ return (Math.round(x * 10) / 10).toString().replace(".", ","); }
+function mention(n){ return n >= 16 ? "Très bien" : n >= 14 ? "Bien" : n >= 12 ? "Assez bien" : n >= 10 ? "Passable" : "À retravailler"; }
+function show(id){ ["home","quiz","res"].forEach(function(v){ $(v).classList.toggle("on", v === id); }); window.scrollTo(0, 0); }
+function weighted(notes){ var t = 0, c = 0; ORDER.forEach(function(k){ if(typeof notes[k] === "number"){ t += notes[k] * SUBJ[k].c; c += SUBJ[k].c; } }); return c ? t / c : null; }
+
+/* ---------- Accueil ---------- */
+function renderHome(){
+  var cards = $("cards"); cards.innerHTML = "";
+  ORDER.forEach(function(k){
+    var s = SUBJ[k], b = mem.best[k];
+    var el = document.createElement("article"); el.className = "card";
+    el.innerHTML = '<span class="coef">coef. ' + s.c + '</span><h3>' + s.n + '</h3><p>' + esc(s.t) + '</p>' +
+      '<div class="meta">' + (typeof b === "number" ? "Meilleure note : " + nf(b) + "/20" : "Pas encore passée") + '</div>' +
+      '<div class="bar"><i data-w="' + (typeof b === "number" ? b / 20 * 100 : 0) + '"></i></div>' +
+      '<div class="row"><button class="btn small" data-train="' + k + '">S\'entraîner</button>' +
+      '<button class="btn small main" data-exam="' + k + '">Épreuve 45 min</button></div>';
+    cards.appendChild(el);
+  });
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    [].forEach.call(cards.querySelectorAll(".bar i"), function(i){ i.style.width = i.getAttribute("data-w") + "%"; }); }); });
+  var done = ORDER.filter(function(k){ return typeof mem.best[k] === "number"; }).length;
+  $("stDone").textContent = done + "/4";
+  $("stAvg").textContent = (typeof mem.avg === "number") ? nf(mem.avg) : "—";
+  $("stMiss").textContent = mem.miss.length;
+  $("goMiss").disabled = mem.miss.length === 0;
+  $("goMiss").textContent = mem.miss.length ? "Retravailler mes " + mem.miss.length + " erreur" + (mem.miss.length > 1 ? "s" : "") : "Rien à revoir pour l'instant";
+  var prio = $("prio");
+  if(done === 0){ prio.textContent = "Commence par une matière en mode entraînement : la correction s'affiche après chaque réponse."; }
+  else{
+    var bestK = null, bestGain = -1;
+    ORDER.forEach(function(k){ var n = (typeof mem.best[k] === "number") ? mem.best[k] : 0; var gain = SUBJ[k].c * (20 - n); if(gain > bestGain){ bestGain = gain; bestK = k; } });
+    prio.innerHTML = "Ta priorité : <b>" + SUBJ[bestK].n + "</b> (coef. " + SUBJ[bestK].c + "). C'est là que chaque point gagné fait le plus monter ta moyenne.";
+  }
+}
+
+/* ---------- Séance ---------- */
+var st = null, tick = null;
+function newRun(mode, subj, ids){
+  var list = shuffle(ids).map(function(id){ return {q:BYID[id], order:shuffle([0,1,2,3]), pick:null}; });
+  return {mode:mode, subj:subj, list:list, i:0, start:Date.now(), end:(mode === "exam" ? Date.now() + MINUTES * 60000 : null)};
+}
+function idsOf(k){ return Q.filter(function(q){ return q.s === k; }).map(function(q){ return q.id; }); }
+function startTrain(k){ st = newRun("train", k, idsOf(k)); st.queue = null; openQuiz(); }
+function startExam(k){ st = newRun("exam", k, idsOf(k)); st.queue = null; openQuiz(); }
+function startMiss(){ if(!mem.miss.length) return; st = newRun("train", "miss", mem.miss.slice()); st.queue = null; openQuiz(); }
+var full = null;
+function startFull(){ full = {i:0, notes:{}, runs:[]}; st = newRun("exam", ORDER[0], idsOf(ORDER[0])); st.queue = "full"; openQuiz(); }
+
+function openQuiz(){
+  $("quitBox").classList.remove("on"); $("handBox").classList.remove("on");
+  var title = st.subj === "miss" ? "À revoir" : SUBJ[st.subj].n;
+  var mode = st.mode === "exam" ? "Épreuve blanche · 45 min" + (st.queue === "full" ? " · concours " + (full.i + 1) + "/4" : "") : "Entraînement · correction immédiate";
+  $("qT").firstChild.nodeValue = title;
+  $("qMode").textContent = mode;
+  $("timer").hidden = st.mode !== "exam";
+  clearInterval(tick);
+  if(st.mode === "exam"){ updTimer(); tick = setInterval(updTimer, 500); }
+  show("quiz"); renderQ();
+}
+function updTimer(){
+  if(!st || st.mode !== "exam") return;
+  var left = Math.max(0, st.end - Date.now()), m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+  var t = $("timer"); t.textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  t.classList.toggle("late", left <= 5 * 60000);
+  if(left <= 0){ clearInterval(tick); finish(true); }
+}
+function renderQ(){
+  var it = st.list[st.i], q = it.q, n = st.list.length, train = st.mode === "train";
+  var answered = it.pick !== null;
+  var h = '<div class="qnum">Question ' + (st.i + 1) + ' / ' + n + (st.subj === "miss" ? " · " + SUBJ[q.s].n : "") + '</div>' +
+    '<div class="qtext">' + fmt(q.q) + '</div>' + (q.code ? '<pre class="code"><code>' + esc(q.code) + '</code></pre>' : "") + '<div class="opts" role="group" aria-label="Réponses">';
+  it.order.forEach(function(oi, pos){
+    var cls = "opt";
+    if(train && answered){ if(oi === 0) cls += " good"; else if(oi === it.pick) cls += " bad"; }
+    else if(!train && it.pick === oi){ cls += " sel"; }
+    h += '<button class="' + cls + '" data-o="' + oi + '"' + (train && answered ? " disabled" : "") + ' aria-pressed="' + (it.pick === oi) + '"><span class="k">' + "ABCD"[pos] + '</span><span>' + fmt(q.o[oi]) + '</span></button>';
+  });
+  h += '</div>';
+  if(train && answered){
+    var ok = it.pick === 0;
+    h += '<div class="expl ' + (ok ? "good" : "bad") + '" aria-live="polite"><b>' + (ok ? "Bonne réponse." : "Pas tout à fait. La bonne réponse : " + plain(q.o[0])) + '</b>' + fmt(q.e) + '</div>';
+  }
+  $("qcard").innerHTML = h;
+  var nav = "";
+  if(train){
+    if(answered) nav = '<span></span><button class="btn main" id="next">' + (st.i < n - 1 ? "Question suivante" : "Voir mon bilan") + '</button>';
+  }else{
+    nav = '<button class="btn ghost" id="prev"' + (st.i === 0 ? " disabled" : "") + '>Précédente</button>' +
+      (st.i < n - 1 ? '<button class="btn" id="next">Suivante</button>' : '<button class="btn main" id="hand">Rendre ma copie</button>');
+  }
+  $("qnav").innerHTML = nav;
+  var dots = "";
+  if(!train){
+    st.list.forEach(function(x, k){ dots += '<button class="dot' + (x.pick !== null ? " done" : "") + (k === st.i ? " cur" : "") + '" data-go="' + k + '" aria-label="Question ' + (k + 1) + '">' + (k + 1) + '</button>'; });
+    dots += '<button class="btn small main" id="hand2" style="margin-left:auto">Rendre ma copie</button>';
+  }
+  $("dots").innerHTML = dots;
+  var done = st.list.filter(function(x){ return x.pick !== null; }).length;
+  $("progBar").style.width = (done / n * 100) + "%";
+}
+function pick(oi){
+  var it = st.list[st.i];
+  if(st.mode === "train"){
+    if(it.pick !== null) return;
+    it.pick = oi; markMiss(it.q.id, oi === 0); renderQ();
+    var ex = document.querySelector(".expl"); if(ex && ex.scrollIntoView) ex.scrollIntoView({block:"nearest", behavior:"smooth"});
+  }else{
+    it.pick = (it.pick === oi) ? null : oi; renderQ();
+  }
+}
+function markMiss(id, ok){
+  var i = mem.miss.indexOf(id);
+  if(ok && i >= 0) mem.miss.splice(i, 1);
+  if(!ok && i < 0) mem.miss.push(id);
+  save();
+}
+function go(k){ if(k < 0 || k >= st.list.length) return; st.i = k; renderQ(); window.scrollTo(0, 0); }
+function askHand(){
+  var blank = st.list.filter(function(x){ return x.pick === null; }).length;
+  if(blank === 0){ finish(false); return; }
+  $("handTxt").textContent = blank + " question" + (blank > 1 ? "s" : "") + " sans réponse. Une question vide compte comme fausse.";
+  $("handBox").classList.add("on"); $("handBox").scrollIntoView({block:"center", behavior:"smooth"});
+}
+
+function finish(timeUp){
+  clearInterval(tick);
+  var n = st.list.length, ok = st.list.filter(function(x){ return x.pick === 0; }).length, nt = note20(ok, n);
+  var used = Math.round((Date.now() - st.start) / 60000);
+  if(st.mode === "exam"){
+    st.list.forEach(function(x){ markMiss(x.q.id, x.pick === 0); });
+    if(typeof mem.best[st.subj] !== "number" || nt > mem.best[st.subj]) mem.best[st.subj] = nt;
+    save();
+  }
+  var run = {subj:st.subj, mode:st.mode, ok:ok, n:n, note:nt, used:used, timeUp:timeUp, list:st.list};
+  if(st.queue === "full"){
+    full.notes[st.subj] = nt; full.runs.push(run); full.i++;
+    if(full.i < ORDER.length){ showRes(run, {between:true}); return; }
+    var avg = weighted(full.notes);
+    if(typeof mem.avg !== "number" || avg > mem.avg) mem.avg = Math.round(avg * 100) / 100;
+    save();
+    showFull(avg); return;
+  }
+  showRes(run, {});
+}
+function countUp(el, target){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce){ el.firstChild.nodeValue = nf(target); return; }
+  var t0 = performance.now(), d = 900;
+  (function step(t){ var p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.firstChild.nodeValue = nf(target * e); if(p < 1) requestAnimationFrame(step); })(t0);
+}
+function corrHTML(list){
+  return list.map(function(x, k){
+    var q = x.q, ok = x.pick === 0;
+    var yours = x.pick === null ? "pas de réponse" : plain(q.o[x.pick]);
+    return '<article class="' + (ok ? "" : "ko") + '"><h4>' + (k + 1) + '. ' + fmt(q.q) + '</h4>' +
+      (q.code ? '<pre class="code"><code>' + esc(q.code) + '</code></pre>' : "") +
+      (ok ? '<p><span class="lab">Ta réponse, juste</span><br>' + esc(yours) + '</p>' :
+        '<p><span class="lab">Ta réponse</span><br>' + esc(yours) + '</p><p><span class="lab">Bonne réponse</span><br>' + esc(plain(q.o[0])) + '</p>') +
+      '<p>' + fmt(q.e) + '</p></article>';
+  }).join("");
+}
+function shareLink(text){ return "https://wa.me/?text=" + encodeURIComponent(text + " " + SITE); }
+function showRes(run, opt){
+  var title = run.subj === "miss" ? "À revoir" : SUBJ[run.subj].n;
+  $("rKick").textContent = (run.mode === "exam" ? "Épreuve blanche · " : "Entraînement · ") + title;
+  $("rNote").innerHTML = "0<small>/20</small>"; countUp($("rNote"), run.note);
+  $("rMeta").textContent = run.ok + " bonne" + (run.ok > 1 ? "s" : "") + " réponse" + (run.ok > 1 ? "s" : "") + " sur " + run.n +
+    (run.mode === "exam" ? " · " + (run.timeUp ? "temps écoulé" : (run.used < 1 ? "moins d'une minute" : run.used + " min") + " utilisées sur 45") : "");
+  restamp(mention(run.note));
+  $("rSubs").innerHTML = "";
+  var act = "";
+  if(opt.between){
+    act = '<button class="btn main" id="nextExam">Épreuve suivante : ' + SUBJ[ORDER[full.i]].n + '</button>';
+  }else{
+    if(run.subj !== "miss") act += '<button class="btn main" data-' + (run.mode === "exam" ? "exam" : "train") + '="' + run.subj + '">Recommencer</button>';
+    else if(mem.miss.length) act += '<button class="btn main" id="goMiss2">Continuer à revoir (' + mem.miss.length + ')</button>';
+    if(run.mode === "exam") act += '<a class="btn" target="_blank" rel="noopener" href="' + shareLink("J'ai eu " + nf(run.note) + "/20 à l'épreuve blanche de " + title + " sur Cap ISEN 3. Tu fais mieux ?") + '">Partager sur WhatsApp</a>';
+    act += '<button class="btn ghost" data-home>Accueil</button>';
+  }
+  $("rAct").innerHTML = act;
+  $("rCorrT").textContent = "Correction";
+  $("rCorr").innerHTML = corrHTML(run.list);
+  show("res");
+}
+function showFull(avg){
+  $("rKick").textContent = "Concours blanc complet · moyenne pondérée";
+  $("rNote").innerHTML = "0<small>/20</small>"; countUp($("rNote"), avg);
+  $("rMeta").textContent = "Coefficients : informatique 3, électronique 3, mathématiques 2, français 1";
+  restamp(mention(avg));
+  $("rSubs").innerHTML = ORDER.map(function(k){ return '<div><b>' + nf(full.notes[k]) + '/20</b><span>' + SUBJ[k].n + ' · coef. ' + SUBJ[k].c + '</span></div>'; }).join("");
+  $("rAct").innerHTML = '<a class="btn main" target="_blank" rel="noopener" href="' + shareLink("Concours blanc complet Cap ISEN 3 : " + nf(avg) + "/20 de moyenne pondérée. À ton tour !") + '">Partager sur WhatsApp</a>' +
+    '<button class="btn" id="goFull2">Repasser le concours</button><button class="btn ghost" data-home>Accueil</button>';
+  $("rCorrT").textContent = "Correction des 4 épreuves";
+  $("rCorr").innerHTML = full.runs.map(function(r){ return '<h3 style="font:700 20px/1.2 var(--cond);margin:18px 0 0">' + SUBJ[r.subj].n + ' · ' + nf(r.note) + '/20</h3>' + corrHTML(r.list); }).join("");
+  show("res");
+}
+function restamp(txt){ var s = $("rStamp"); s.textContent = txt; s.style.animation = "none"; void s.offsetWidth; s.style.animation = ""; }
+
+/* ---------- Événements ---------- */
+document.addEventListener("click", function(ev){
+  var t = ev.target.closest("button, a"); if(!t) return;
+  if(t.id === "toHome"){ ev.preventDefault(); if($("quiz").classList.contains("on")){ $("quitBox").classList.add("on"); return; } renderHome(); show("home"); return; }
+  if(t.hasAttribute("data-train")){ startTrain(t.getAttribute("data-train")); return; }
+  if(t.hasAttribute("data-exam")){ startExam(t.getAttribute("data-exam")); return; }
+  if(t.hasAttribute("data-home")){ renderHome(); show("home"); return; }
+  if(t.hasAttribute("data-o")){ pick(+t.getAttribute("data-o")); return; }
+  if(t.hasAttribute("data-go")){ go(+t.getAttribute("data-go")); return; }
+  switch(t.id){
+    case "goFull": case "goFull2": startFull(); break;
+    case "goMiss": case "goMiss2": startMiss(); break;
+    case "next": if(st.mode === "train" && st.i === st.list.length - 1) finish(false); else go(st.i + 1); break;
+    case "prev": go(st.i - 1); break;
+    case "hand": case "hand2": askHand(); break;
+    case "handYes": finish(false); break;
+    case "handNo": $("handBox").classList.remove("on"); break;
+    case "quit": $("quitBox").classList.add("on"); window.scrollTo(0, 0); break;
+    case "quitYes": clearInterval(tick); st = null; full = null; renderHome(); show("home"); break;
+    case "quitNo": $("quitBox").classList.remove("on"); break;
+    case "nextExam": { var k = ORDER[full.i]; st = newRun("exam", k, idsOf(k)); st.queue = "full"; openQuiz(); break; }
+    case "reset":
+      if(t.getAttribute("data-armed")){ mem = {best:{}, avg:null, miss:[]}; save(); t.removeAttribute("data-armed"); t.textContent = "Effacer ma progression"; $("resetMsg").textContent = "Progression effacée."; renderHome(); }
+      else{ t.setAttribute("data-armed", "1"); t.textContent = "Confirmer l'effacement"; $("resetMsg").textContent = "Appuie encore une fois pour confirmer."; }
+      break;
+  }
+});
+document.addEventListener("keydown", function(ev){
+  if(!$("quiz").classList.contains("on") || !st || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  var map = {"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}, k = ev.key.toLowerCase();
+  if(k in map){ var it = st.list[st.i]; pick(it.order[map[k]]); ev.preventDefault(); }
+  else if(ev.key === "Enter"){ var nx = $("next") || $("hand"); if(nx){ nx.click(); ev.preventDefault(); } }
+  else if(ev.key === "ArrowRight" && st.mode === "exam"){ go(st.i + 1); }
+  else if(ev.key === "ArrowLeft" && st.mode === "exam"){ go(st.i - 1); }
+});
+window.addEventListener("beforeunload", function(ev){ if(st && st.mode === "exam" && $("quiz").classList.contains("on")){ ev.preventDefault(); ev.returnValue = ""; } });
+
+load(); renderHome();
+})();
+</script>
+</body>
+</html>
